@@ -1,0 +1,262 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:black;
+    color:#00ff9c;
+    overflow-x:hidden;
+}
+
+#matrix{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.glitch{
+    font-size:60px;
+    margin-bottom:10px;
+    animation:glitch 1s infinite;
+}
+
+@keyframes glitch{
+    0%{text-shadow:2px 2px red;}
+    50%{text-shadow:-2px -2px blue;}
+    100%{text-shadow:2px -2px green;}
+}
+
+.btn{
+    margin-top:10px;
+    padding:10px 22px;
+    border:1px solid #00ff9c;
+    color:#00ff9c;
+    text-decoration:none;
+}
+
+/* ===== PROFILE ===== */
+.cyber-profile{ position:relative; margin-top:2cm; }
+
+.hero-pic{
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    border:5px solid #00ff9c;
+    box-shadow:0 0 25px #00ff9c;
+    position:relative;
+    z-index:2;
+}
+
+/* CYBER RING */
+.cyber-profile::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:280px;
+    height:280px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    border:2px dashed rgba(0,255,156,0.6);
+    animation:spin 12s linear infinite;
+}
+
+.cyber-profile::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:300px;
+    height:300px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    box-shadow:0 0 60px rgba(0,255,156,0.6);
+}
+
+@keyframes spin{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* SECTIONS */
+.section{ padding:45px 20px; text-align:center; }
+
+/* ===== UNIVERSAL BOX STYLE ===== */
+.about-box,
+.journey-card,
+.cert-card,
+.terminal{
+    width:60%;
+    margin:1cm auto;
+    padding:30px;
+    border:1px solid #00ff9c;
+    background:#011;
+    box-shadow:0 0 25px #00ff9c55;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ===== SCANNER ANIMATION ===== */
+.about-box::before,
+.journey-card::before,
+.cert-card::before,
+.terminal::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        transparent,
+        rgba(0,255,156,0.18),
+        transparent
+    );
+    animation:scan 4s linear infinite;
+}
+
+@keyframes scan{
+    0%{ top:-100%; }
+    100%{ top:100%; }
+}
+
+/* PROGRESS BAR */
+.progress{ background:#333; height:10px; margin-top:12px; }
+.progress div{ background:#00ff9c; height:10px; }
+
+/* CERT GRID */
+.cert-grid{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+/* FOOTER */
+.footer{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    padding:25px;
+    border-top:1px solid #00ff9c;
+}
+
+.footer a{
+    color:#00ff9c;
+    text-decoration:none;
+    font-size:22px;
+}
+.footer a{
+    position:relative;
+    padding:10px 20px;
+    transition:0.3s;
+}
+
+/* SOFT BACKLIGHT GLOW */
+.footer a::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:0;
+    height:0;
+    background:#00ff9c;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    filter:blur(25px);
+    opacity:0;
+    transition:0.4s;
+    z-index:-1;
+}
+
+.footer a:hover{
+    text-shadow:0 0 6px #00ff9c;
+}
+
+.footer a:hover::before{
+    width:120px;
+    height:120px;
+    opacity:0.35;
+}
+
+/* ===== HOLOGRAM SHIELD ===== */
+.cyber-profile{
+    position:relative;
+    display:inline-block;
+}
+
+/* shield circle */
+.shield{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:360px;
+    height:360px;
+    transform:translate(-50%,-50%) scale(0);
+    border-radius:50%;
+    border:2px solid rgba(0,255,156,0.8);
+    box-shadow:
+        0 0 20px #00ff9c,
+        inset 0 0 25px rgba(0,255,156,0.5);
+    opacity:0;
+    transition:0.4s;
+}
+
+/* hex grid hologram */
+.shield::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:
+    repeating-linear-gradient(
+        60deg,
+        rgba(0,255,156,0.15) 0px,
+        rgba(0,255,156,0.15) 2px,
+        transparent 2px,
+        transparent 18px
+    );
+    animation:shieldSpin 8s linear infinite;
+}
+
+/* pulsing glow */
+.shield::after{
+    content:"";
+    position:absolute;
+    inset:-15px;
+    border-radius:50%;
+    border:1px dashed rgba(0,255,156,0.5);
+    animation:shieldPulse 2s infinite;
+}
+
+/* SHOW SHIELD ON HOVER */
+.cyber-profile:hover .shield{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+/* animations */
+@keyframes shieldSpin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+@keyframes shieldPulse{
+    0%{transform:scale(1);opacity:.8;}
+    50%{transform:scale(1.08);opacity:.3;}
+    100%{transform:scale(1);opacity:.8;}
+}
